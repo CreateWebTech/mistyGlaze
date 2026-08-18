@@ -9,7 +9,6 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
@@ -23,7 +22,6 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         serif: ['"Rozha One"', 'serif'],
                     },
-
                     colors: {
                         brand: {
                             dark: '#0B0F17',
@@ -32,6 +30,20 @@
                             rose: '#F43F5E',
                             gold: '#F59E0B'
                         }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'shine': 'shine 1.5s ease-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shine: {
+                            '0%': { backgroundPosition: '-200%' },
+                            '100%': { backgroundPosition: '200%' },
+                        }
                     }
                 }
             }
@@ -39,557 +51,171 @@
     </script>
 
     <style>
-
-        /* Main Glow */
-        .glow-effect {
-            box-shadow: 0 0 50px -10px rgba(56, 189, 248, 0.15);
+        /* CSS animations for smoother control */
+        @keyframes subtle-glow {
+            0%, 100% { box-shadow: 0 0 40px -10px rgba(56, 189, 248, 0.1); }
+            50% { box-shadow: 0 0 60px 0px rgba(56, 189, 248, 0.2); }
         }
 
-        /* Gold Glow */
+        /* Base Glow Effect */
+        .glow-effect {
+            box-shadow: 0 0 50px -10px rgba(56, 189, 248, 0.15);
+            transition: box-shadow 0.5s ease;
+        }
+        
+        /* Interactive glow on hover for cards */
+        .glow-effect:hover {
+            animation: subtle-glow 3s infinite ease-in-out;
+            box-shadow: 0 0 60px 5px rgba(56, 189, 248, 0.25);
+        }
+
+        /* Gold Glow and Text */
         .gold-glow {
             box-shadow: 0 0 35px -10px rgba(245, 158, 11, 0.35);
         }
 
-        /* Gold Text */
         .gold-gradient-text {
-            background: linear-gradient(
-                135deg,
-                #FDE68A 0%,
-                #F59E0B 100%
-            );
-
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Instagram Gradient */
-        .instagram-gradient {
-            background: linear-gradient(
-                135deg,
-                #833AB4 0%,
-                #C13584 35%,
-                #E1306C 60%,
-                #F77737 80%,
-                #FCAF45 100%
-            );
+        /* Meesho Gradient */
+        .meesho-gradient {
+            background: linear-gradient(135deg, #FF007F 0%, #E0006C 100%);
         }
 
-        /* Smooth Button */
+        /* Instagram Gradient */
+        .instagram-gradient {
+            background: linear-gradient(135deg, #833AB4 0%, #C13584 35%, #E1306C 60%, #F77737 80%, #FCAF45 100%);
+        }
+
+        /* Smooth Button & Shine Effect */
         .contact-button {
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
         }
 
         .contact-button:hover {
-            transform: translateY(-2px);
+            transform: translateY(-4px) scale(1.01);
         }
 
+        /* Shine effect layers */
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+        }
+        
+        .contact-button:hover.shine-effect::after {
+            left: 150%;
+        }
+
+        /* Initial hidden state for fade-in elements */
+        .animate-on-load {
+            opacity: 0;
+        }
     </style>
 
 </head>
 
+<body class="bg-brand-dark text-slate-200 font-sans min-h-screen flex flex-col justify-between items-center relative overflow-x-hidden">
 
-<body
-    class="bg-brand-dark text-slate-200 font-sans min-h-screen
-           flex flex-col justify-between items-center
-           relative overflow-x-hidden"
->
+    <!-- BACKGROUND EFFECTS (Passive Animations) -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none opacity-60"></div>
+    <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-rose-500/10 rounded-full blur-[100px] pointer-events-none opacity-50"></div>
+    <div class="absolute top-20 left-10 w-[250px] h-[250px] bg-amber-500/5 rounded-full blur-[100px] pointer-events-none opacity-40"></div>
 
-
-    <!-- ========================================= -->
-    <!-- BACKGROUND EFFECTS -->
-    <!-- ========================================= -->
-
-    <div
-        class="absolute top-1/4 left-1/2
-               -translate-x-1/2 -translate-y-1/2
-               w-[500px] h-[500px]
-               bg-sky-500/10 rounded-full
-               blur-[120px]
-               pointer-events-none">
-    </div>
-
-
-    <div
-        class="absolute bottom-10 right-10
-               w-[300px] h-[300px]
-               bg-rose-500/10 rounded-full
-               blur-[100px]
-               pointer-events-none">
-    </div>
-
-
-    <div
-        class="absolute top-20 left-10
-               w-[250px] h-[250px]
-               bg-amber-500/5 rounded-full
-               blur-[100px]
-               pointer-events-none">
-    </div>
-
-
-
-    <!-- ========================================= -->
     <!-- HEADER -->
-    <!-- ========================================= -->
-
-    <header
-        class="w-full max-w-6xl
-               px-6 py-8
-               flex justify-between items-center
-               z-10"
-    >
-
-        <!-- Logo -->
-
+    <header class="w-full max-w-6xl px-6 py-8 flex justify-between items-center z-10 animate-fade-in-up" style="animation-delay: 0.1s;">
         <div class="flex items-center gap-2">
-
-            <span
-                class="w-3 h-3 rounded-full
-                       bg-brand-gold animate-pulse">
-            </span>
-
-            <span
-                class="font-bold text-xl
-                       tracking-wider
-                       text-white uppercase"
-            >
-                Misty Glaze
-            </span>
-
+            <span class="w-3 h-3 rounded-full bg-brand-gold animate-pulse"></span>
+            <span class="font-bold text-xl tracking-wider text-white uppercase">Misty Glaze</span>
         </div>
-
-
-        <!-- Status -->
-
-        <span
-            class="text-xs tracking-widest
-                   text-slate-400 uppercase
-                   border border-slate-800
-                   bg-slate-900/50
-                   px-4 py-1.5
-                   rounded-full
-                   backdrop-blur-md"
-        >
-            Status: Crafting Quality
-        </span>
-
+        <span class="text-xs tracking-widest text-slate-400 uppercase border border-slate-800 bg-slate-900/50 px-4 py-1.5 rounded-full backdrop-blur-md">Status: Crafting Quality</span>
     </header>
 
-
-
-    <!-- ========================================= -->
     <!-- MAIN CONTENT -->
-    <!-- ========================================= -->
-
-    <main
-        class="w-full max-w-4xl
-               px-6 py-12
-               text-center
-               z-10 my-auto"
-    >
-
-
+    <main class="w-full max-w-4xl px-6 py-12 text-center z-10 my-auto">
+        
         <!-- Tagline -->
-
-        <div
-            class="inline-block mb-6
-                   px-4 py-1.5
-                   rounded-full
-                   bg-slate-900/80
-                   border border-slate-800
-                   backdrop-blur-md"
-        >
-
-            <p
-                class="text-xs md:text-sm
-                       font-medium text-slate-300"
-            >
-                ✨ Kuch Khaas Ban Raha Hai
-            </p>
-
+        <div class="inline-block mb-6 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 backdrop-blur-md animate-fade-in-up animate-on-load" style="animation-delay: 0.3s;">
+            <p class="text-xs md:text-sm font-medium text-slate-300">✨ Kuch Khaas Ban Raha Hai</p>
         </div>
-
-
 
         <!-- Main Heading -->
-
-        <h1
-            class="text-4xl
-                   sm:text-6xl
-                   md:text-7xl
-                   font-bold
-                   tracking-tight
-                   text-white
-                   mb-6
-                   leading-tight"
-        >
-
-            Nazaakat Ko Nikharne Me
-
-            <br>
-
-            <span
-                class="gold-gradient-text
-                       font-serif italic"
-            >
-                Thoda Waqt
-            </span>
-
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-tight animate-fade-in-up animate-on-load" style="animation-delay: 0.5s;">
+            Nazaakat Ko Nikharne Me<br>
+            <span class="gold-gradient-text font-serif italic">Thoda Waqt</span>
             Lagta Hai.
-
         </h1>
 
-
-
-        <!-- ========================================= -->
-        <!-- QUOTE CARD -->
-        <!-- ========================================= -->
-
-        <div
-            class="max-w-2xl mx-auto
-                   my-8 p-8
-                   rounded-2xl
-                   bg-brand-card/60
-                   border border-slate-800/80
-                   backdrop-blur-xl
-                   glow-effect
-                   relative"
-        >
-
-            <p
-                class="text-lg
-                       sm:text-xl
-                       text-slate-300
-                       font-light
-                       italic
-                       leading-relaxed"
-            >
-
-                "Ek din me to sirf imarat khadi hoti hai,
-
-                <br>
-
-                <span
-                    class="text-white font-normal"
-                >
-                    Misty Glaze
-                </span>
-
-                jaisa brand banne me thoda waqt lagta hai."
-
-            </p>
-
-
-            <div
-                class="mt-4
-                       text-xs
-                       tracking-widest
-                       uppercase
-                       text-slate-500
-                       font-semibold"
-            >
-                — Something Extraordinary Is Coming
-            </div>
-
+        <!-- MEESHO STORE BUTTON -->
+        <div class="animate-fade-in-up animate-on-load mt-8 mb-10" style="animation-delay: 0.6s;">
+            <a href="https://www.meesho.com/MISTYGLAZE?_ms=3.0.1" target="_blank" rel="noopener noreferrer" class="meesho-gradient gold-glow shine-effect contact-button inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-white font-bold hover:scale-[1.03] transition-all duration-300">
+                <span class="text-xl">🛍️</span>
+                Shop Now on Meesho
+            </a>
+            <p class="text-xs text-slate-500 mt-2">Explore our existing collection on Meesho</p>
         </div>
 
+        <!-- QUOTE CARD (Interactive Glow) -->
+        <div class="max-w-2xl mx-auto my-8 p-8 rounded-2xl bg-brand-card/60 border border-slate-800/80 backdrop-blur-xl glow-effect relative contact-button animate-fade-in-up animate-on-load shine-effect" style="animation-delay: 0.7s;">
+            <p class="text-lg sm:text-xl text-slate-300 font-light italic leading-relaxed">
+                "Ek din me to sirf imarat khadi hoti hai,<br>
+                <span class="text-white font-normal">Misty Glaze</span>
+                jaisa brand banne me thoda waqt lagta hai."
+            </p>
+            <div class="mt-4 text-xs tracking-widest uppercase text-slate-500 font-semibold">— Something Extraordinary Is Coming</div>
+        </div>
 
-
-        <!-- ========================================= -->
         <!-- DESCRIPTION -->
-        <!-- ========================================= -->
-
-        <p
-            class="text-base
-                   sm:text-lg
-                   text-slate-400
-                   max-w-xl
-                   mx-auto
-                   mb-10
-                   leading-relaxed"
-        >
-
-            Hum ek naya experience ready kar rahe hain.
-            Hamara official portal bohot jald live hoga.
-
+        <p class="text-base sm:text-lg text-slate-400 max-w-xl mx-auto mb-10 leading-relaxed animate-fade-in-up animate-on-load" style="animation-delay: 0.9s;">
+            Hum ek naya experience ready kar rahe hain. Hamara official portal bohot jald live hoga.
         </p>
 
-
-
-        <!-- ========================================= -->
         <!-- CONTACT SECTION -->
-        <!-- ========================================= -->
-
-        <div
-            class="max-w-2xl
-                   mx-auto
-                   mt-10"
-        >
-
-
-            <!-- Section Heading -->
-
-            <div
-                class="text-xs
-                       uppercase
-                       tracking-[0.25em]
-                       text-slate-500
-                       mb-5"
-            >
-                Connect With Misty Glaze
-            </div>
-
-
-
-            <!-- ========================================= -->
+        <div class="max-w-2xl mx-auto mt-10 animate-fade-in-up animate-on-load" style="animation-delay: 1.1s;">
+            <div class="text-xs uppercase tracking-[0.25em] text-slate-500 mb-5">Connect With Misty Glaze</div>
+            
             <!-- EMAIL + PHONE -->
-            <!-- ========================================= -->
-
-            <div
-                class="grid
-                       grid-cols-1
-                       sm:grid-cols-2
-                       gap-4"
-            >
-
-
-                <!-- EMAIL -->
-
-                <a
-                    href="mailto:contact.mistyglaze@gmail.com"
-
-                    class="contact-button
-                           group
-                           flex
-                           items-center
-                           justify-center
-                           gap-3
-                           px-5
-                           py-4
-                           rounded-xl
-                           bg-slate-900/70
-                           border border-slate-800
-                           hover:border-brand-gold/60
-                           hover:bg-slate-900"
-                >
-
-                    <!-- Email Icon -->
-
-                    <span class="text-xl">
-                        ✉️
-                    </span>
-
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="mailto:contact.mistyglaze@gmail.com" class="contact-button shine-effect group flex items-center justify-center gap-3 px-5 py-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-brand-gold/60 hover:bg-slate-900">
+                    <span class="text-xl">✉️</span>
                     <div class="text-left">
-
-                        <div
-                            class="text-xs
-                                   text-slate-500
-                                   uppercase
-                                   tracking-wider"
-                        >
-                            Email
-                        </div>
-
-
-                        <div
-                            class="text-sm
-                                   text-slate-200
-                                   group-hover:text-amber-300
-                                   transition"
-                        >
-                            contact.mistyglaze@gmail.com
-                        </div>
-
+                        <div class="text-xs text-slate-500 uppercase tracking-wider">Email</div>
+                        <div class="text-sm text-slate-200 group-hover:text-amber-300 transition">contact.mistyglaze@gmail.com</div>
                     </div>
-
                 </a>
 
-
-
-                <!-- PHONE -->
-
-                <a
-                    href="tel:+917599351729"
-
-                    class="contact-button
-                           group
-                           flex
-                           items-center
-                           justify-center
-                           gap-3
-                           px-5
-                           py-4
-                           rounded-xl
-                           bg-slate-900/70
-                           border border-slate-800
-                           hover:border-brand-gold/60
-                           hover:bg-slate-900"
-                >
-
-                    <!-- Phone Icon -->
-
-                    <span class="text-xl">
-                        📞
-                    </span>
-
-
+                <a href="tel:+917599351729" class="contact-button shine-effect group flex items-center justify-center gap-3 px-5 py-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-brand-gold/60 hover:bg-slate-900">
+                    <span class="text-xl">📞</span>
                     <div class="text-left">
-
-                        <div
-                            class="text-xs
-                                   text-slate-500
-                                   uppercase
-                                   tracking-wider"
-                        >
-                            Contact
-                        </div>
-
-
-                        <div
-                            class="text-sm
-                                   text-slate-200
-                                   group-hover:text-amber-300
-                                   transition"
-                        >
-                            +91 75993 51729
-                        </div>
-
+                        <div class="text-xs text-slate-500 uppercase tracking-wider">Contact</div>
+                        <div class="text-sm text-slate-200 group-hover:text-amber-300 transition">+91 75993 51729</div>
                     </div>
-
                 </a>
-
             </div>
 
-
-
-            <!-- ========================================= -->
             <!-- INSTAGRAM BUTTON -->
-            <!-- ========================================= -->
-
-            <a
-                href="https://www.instagram.com/mistyglaze.in?igsh=MTY4cnF0bndjM2Z0cg==&igsi=MTY4cnF0bndjM2Z0cg=="
-
-                target="_blank"
-
-                rel="noopener noreferrer"
-
-                class="instagram-gradient
-                       gold-glow
-                       mt-5
-                       w-full
-                       inline-flex
-                       items-center
-                       justify-center
-                       gap-3
-                       px-8
-                       py-4
-                       rounded-xl
-                       text-white
-                       font-semibold
-                       hover:scale-[1.02]
-                       transition-all
-                       duration-300"
-            >
-
-
-                <!-- Instagram SVG Icon -->
-
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-
-                    <rect
-                        width="20"
-                        height="20"
-                        x="2"
-                        y="2"
-                        rx="5"
-                        ry="5">
-                    </rect>
-
-                    <path
-                        d="M16 11.37
-                           A4 4 0 1 1
-                           12.63 8
-                           4 4 0 0 1
-                           16 11.37z">
-                    </path>
-
-                    <line
-                        x1="17.5"
-                        x2="17.51"
-                        y1="6.5"
-                        y2="6.5">
-                    </line>
-
-                </svg>
-
-
+            <a href="https://www.instagram.com/mistyglaze.in?igsh=MTY4cnF0bndjM2Z0cg==&igsi=MTY4cnF0bndjM2Z0cg==" target="_blank" rel="noopener noreferrer" class="instagram-gradient gold-glow shine-effect mt-5 w-full inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-white font-semibold hover:scale-[1.02] transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
                 Follow Misty Glaze on Instagram
-
             </a>
-
-
-            <!-- Instagram Username -->
-
-            <p
-                class="text-xs
-                       text-slate-500
-                       mt-3"
-            >
-                @mistyglaze.in
-            </p>
-
+            <p class="text-xs text-slate-500 mt-3">@mistyglaze.in</p>
         </div>
-
     </main>
 
-
-
-    <!-- ========================================= -->
     <!-- FOOTER -->
-    <!-- ========================================= -->
-
-    <footer
-        class="w-full
-               max-w-6xl
-               px-6 py-6
-               text-center
-               text-xs
-               text-slate-500
-               z-10
-               flex
-               flex-col
-               sm:flex-row
-               justify-between
-               items-center
-               gap-4
-               border-t
-               border-slate-800/40"
-    >
-
-        <p>
-            © 2026 Misty Glaze. All rights reserved.
-        </p>
-
-
-        <p
-            class="text-slate-400"
-        >
-            Designed with precision for a premium experience.
-        </p>
-
+    <footer class="w-full max-w-6xl px-6 py-6 text-center text-xs text-slate-500 z-10 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-slate-800/40 animate-fade-in-up animate-on-load" style="animation-delay: 1.3s;">
+        <p>© 2026 Misty Glaze. All rights reserved.</p>
+        <p class="text-slate-400">Designed with precision for a premium experience.</p>
     </footer>
-
 
 </body>
 </html>
